@@ -5,3 +5,5 @@ The objects returned by the iterator are of classes such as `Author` and `Public
 For example, if in a given query, an organization is returned that has no value for the field `acronym`, if the user's code tries to read the property, Sidewall will silently and automatically make another query to Dimensions to return additional information about the organization.
 
 In the implementation, this is handled by a combination of custom `__getattribute__()` method defined in the file `core.py`, and object-specific methods defined for `Organization`, `Publication`, etc.  The `__getattribute__()` method is a standard feature of Python; it is invoked by Python when a program accesses any property on a given Python object.  In Sidewall, the custom implementation of `__getattribute__()` checks if the property being accessed is something defined by Sidewall, and if it is, it hands off the task of filling in the value to an object-specific method.
+
+This process is transparent to the user's code: the user does nothing to get this automatic behind-the-scenes work.
