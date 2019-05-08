@@ -55,6 +55,9 @@ for pub in results:
 On-demand fetching of details via custom iterators
 --------------------------------------------------
 
-The object returned by `dimensions.query()` is a custom Python iterator.  Under the hood, it takes care of fetching data from Dimensions as needed.  It does this in chunks of (by default) 100 records at a time; this can be adjusted by a keyword argument to `query()`.
+The object returned by `dimensions.query()` is a custom Python iterator.  The iterator itself is an object class called `queryresults`, defined near the bottom of the file [`dimensions.py`](https://github.com/caltechlibrary/sidewall/blob/master/sidewall/dimensions.py).  Under the hood, it takes care of fetching data from Dimensions as needed.  It does this in chunks of (by default) 100 records at a time; this can be adjusted by a keyword argument to `query()`.
+
+The iterator object itself is relatively simple: it implements the caching of results, and automatically calls the user's query with a `skip X` to get the next chunk of results after a given chunk has been iterated.
 
 Caching is implemented via a simple scheme, whereby Sidewall stores the results of queries (both user-generated and the internal queries it performs to flesh out data objects).  This storage only happens in a given session; the data is not persisted to disk.
+
