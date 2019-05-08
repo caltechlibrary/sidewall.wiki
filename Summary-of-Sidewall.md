@@ -1,6 +1,6 @@
 The basic goal of Sidewall is to provide a Python API that would be as natural as possible to Python programmers.  The main ideas to accomplish this are the following:
 
-* Small number of functions to do a query
+* Simple high-level interface
 * Objects to represent results
 * On-demand fetching of details via custom iterators
 * Caching to avoid repeated API calls for same data
@@ -8,8 +8,8 @@ The basic goal of Sidewall is to provide a Python API that would be as natural a
 
 Here are more details about these aspects of Sidewall
 
-Small number of functions to do a query
----------------------------------------
+Simple high-level interface to Dimensions
+-----------------------------------------
 
 The main interface in Sidewall is called `dimensions`.  You get it by simply doing the following after installing Sidewall:
 
