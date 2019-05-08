@@ -3,10 +3,8 @@ The basic goal of Sidewall is to provide a Python API that would be as natural a
 * Simple high-level interface
 * Objects to represent results
 * On-demand fetching of details via custom iterators
-* Caching to avoid repeated API calls for same data
-* Automatically dealing with API limits
 
-Here are more details about these aspects of Sidewall
+In addition to these main features, Sidewall also caches results to reduce the number of API calls made to Dimensions, and takes care of dealing with the API rate limits as needed.  
 
 Simple high-level interface to Dimensions
 -----------------------------------------
@@ -32,8 +30,38 @@ To query Dimensions for data after having logged in, Sidewall defines a method, 
 results = dimensions.query('search publications for "SBML" return publications')
 ```
 
-The form of the search query string that Sidewall can use is limited in ways described shortly.  The `query()` method returns an object that acts as a Python [iterator](https://docs.python.org/3.5/tutorial/classes.html#iterators)&mdash;you can iterate over the results, use `len()`, and do other operations.
+The `query()` method returns an object that acts as a Python [iterator](https://docs.python.org/3.5/tutorial/classes.html#iterators)&mdash;you can iterate over the results, use `len()`, and do other operations.
 
 
 Objects to represent results
 ----------------------------
+
+The items returned by the iterator will be Sidewall objects corresponding to record types in Dimensions.  The specific classes of objects returned will correspond to the type of record expressed in the tail end of the query handed to `query()`.  For example, a query that ends in `return publications` will produce Sidewall `Publications` objects; a query that ends in `return researchers` will produce Sidewall `Researcher` objects; and so on.
+
+The following is a complete example of using Sidewall to search for publications containing thes string "SBML", and then printing the year and DOI for each such publication found:
+
+```python
+import sidewall
+from sidewall import dimensions
+
+dimensions.login()
+results = dimensions.query('search publications for "SBML" return publications')
+
+print('Total found: {}'.format(len(results)))
+for pub in results:
+    print('{}: {}'.format(pub.year, pub.doi))
+```
+
+Sidewall will return an iterator that will (if iterated) obtain all the results for a given Dimensions query, up to the limit of 50,000 imposed by the Dimensions API.  If you want to limit the number of results, set a value for the keyword argument `limit_results` to `query(...)`.  For example,
+
+```python
+results = dimensions.query('search publications for "SBML" return publications', limit_results = 1000)
+```
+
+
+On-demand fetching of details via custom iterators
+--------------------------------------------------
+
+The object returned by `dimensions.query()` is a custom Python iterator.  Under the hood, it takes care of fetching data from Dimensions as needed.  It does this in chunks of (by default) 100 records at a time; this can be adjusted by a keyword argument to `query()`.
+
+Caching is implemented via a simple scheme, whereby Sidewall stores the results of queries (both user-generated and the internal queries it performs to flesh out data objects).  This storage only happens in a given session; the data is not persisted to disk.
