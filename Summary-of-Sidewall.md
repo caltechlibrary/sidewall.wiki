@@ -11,7 +11,7 @@ Here are more details about these aspects of Sidewall
 Simple high-level interface to Dimensions
 -----------------------------------------
 
-The main interface in Sidewall is called `dimensions`.  You get it by simply doing the following after installing Sidewall:
+The main interface in Sidewall is provided by a module called `dimensions`.  You get it by simply doing the following after installing Sidewall:
 
 ```python
 import sidewall
