@@ -30,8 +30,7 @@ To query Dimensions for data after having logged in, Sidewall defines a method, 
 results = dimensions.query('search publications for "SBML" return publications')
 ```
 
-The `query()` method returns an object that acts as a Python [iterator](https://docs.python.org/3.5/tutorial/classes.html#iterators)&mdash;you can iterate over the results, use `len()`, and do other operations.
-
+The `query()` method returns an object that acts as a Python [iterator](https://docs.python.org/3.5/tutorial/classes.html#iterators)&mdash;you can iterate over the results, use `len()`, and do other operations.  This iterator will (if iterated) obtain all the results for a given Dimensions query, up to the limit of 50,000 imposed by the Dimensions API.  If you want to limit the number of results, set a value for the keyword argument `limit_results` to `query(...)`.
 
 Objects to represent results
 ----------------------------
@@ -50,12 +49,6 @@ results = dimensions.query('search publications for "SBML" return publications')
 print('Total found: {}'.format(len(results)))
 for pub in results:
     print('{}: {}'.format(pub.year, pub.doi))
-```
-
-Sidewall will return an iterator that will (if iterated) obtain all the results for a given Dimensions query, up to the limit of 50,000 imposed by the Dimensions API.  If you want to limit the number of results, set a value for the keyword argument `limit_results` to `query(...)`.  For example,
-
-```python
-results = dimensions.query('search publications for "SBML" return publications', limit_results = 1000)
 ```
 
 
