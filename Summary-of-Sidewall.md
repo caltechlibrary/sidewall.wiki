@@ -26,7 +26,7 @@ dimensions.login()
 
 When done this way, Sidewall will use the operating system's keyring/keychain functionality (via [keyring](https://github.com/jaraco/keyring)) to get the user name and password.  If the information does not exist from a previous call to `dimensions.login()`, Sidewall will ask you for the user name and password interactively, and then store it in the keyring/keychain for next time.  Alternatively, you can supply values for the keyword arguments `username` and `password` in the call to `dimensions.login()`.
 
-Sidewall defines a method, `query()`, which you can use to run a search in Dimensions and get back results.  The method takes a single argument, a string.  Here is an example:
+To query Dimensions for data after having logged in, Sidewall defines a method, `query()`, which you can use to run a search in Dimensions and get back results.  The method takes a single argument, a string.  Here is an example:
 
 ```python
 results = dimensions.query('search publications for "SBML" return publications')
