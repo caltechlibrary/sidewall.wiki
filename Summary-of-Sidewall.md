@@ -1,0 +1,27 @@
+The basic goal of Sidewall is to provide a Python API that would be as natural as possible to Python programmers.  The main ideas to accomplish this are the following:
+
+* Small number of functions to do a query
+* Objects to represent results
+* On-demand fetching of details via custom iterators
+* Caching to avoid repeated API calls for same data
+* Automatically dealing with API limits
+
+Here are more details about these aspects of Sidewall
+
+Small number of functions to do a query
+---------------------------------------
+
+The main interface in Sidewall is called `dimensions`.  You get it by simply doing the following after installing Sidewall:
+
+```python
+import sidewall
+from sidewall import dimensions
+```
+
+Doing a query requires only 2 things: logging in, and calling the `query()` function in Sidewall.  There are multiple ways of supplying user credentials to Sidewall to log in to Dimensions. The most secure and more convenient way is to invoke the `login()` method without any arguments:
+
+```python
+dimensions.login()
+```
+
+When done this way, Sidewall will use the operating system's keyring/keychain functionality (via [keyring](https://github.com/jaraco/keyring)) to get the user name and password.  If the information does not exist from a previous call to `dimensions.login()`, Sidewall will ask you for the user name and password interactively, and then store it in the keyring/keychain for next time.  Alternatively, you can supply values for the keyword arguments `username` and `password` in the call to `dimensions.login()`.
